@@ -21,10 +21,10 @@ export function SiteFooter() {
                 <img src="/img/rosa-vientos.jpg" alt="" width={40} height={40} loading="lazy" suppressHydrationWarning className="h-full w-full object-contain" />
               </span>
               <span className="leading-tight">
-                <span className="block text-base font-bold tracking-wide text-slate-900 uppercase">
+                <span className="block text-base font-semibold text-slate-900">
                   Latitud Mendoza
                 </span>
-                <span className="block text-[11px] font-semibold tracking-[0.12em] text-brand-terracotta-dark uppercase">
+                <span className="block text-xs font-medium text-brand-terracotta-dark">
                   {UI[lang].brandTagline}
                 </span>
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CINEMA_FADE, CINEMA_FALLBACK_IMAGE, CINEMA_VIDEOS } from "@/lib/cinema";
 
@@ -153,7 +154,6 @@ export function CinematicHero({
         {CINEMA_VIDEOS.length > 0 && <VideoPlaylist onChange={setActive} />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/5" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-black/60 to-transparent" />
-        <div aria-hidden="true" className="cine-grain pointer-events-none absolute inset-0 -z-10" />
 
         <div className="relative mx-auto flex w-full max-w-7xl items-center px-5 pt-28 pb-16 sm:px-6">
           <div className="grid w-full">
@@ -167,7 +167,7 @@ export function CinematicHero({
                 aria-hidden={active !== i + 1}
                 className="cine-slide max-w-2xl self-center text-white [grid-area:1/1]"
               >
-                <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-brand-sand uppercase drop-shadow">
+                <p className="flex items-center gap-3 text-sm font-medium text-brand-sand drop-shadow">
                   <span aria-hidden="true" className="h-px w-10 bg-brand-sand/80" />
                   {c.eyebrow}
                 </p>
@@ -182,10 +182,10 @@ export function CinematicHero({
                   <a
                     href={c.cta.href}
                     tabIndex={active === i + 1 ? undefined : -1}
-                    className="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-brand-sand px-8 text-sm font-semibold text-brand-charcoal shadow-lg transition-colors hover:bg-white"
+                    className="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-brand-sand px-8 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-white"
                   >
                     {c.cta.label}
-                    <span aria-hidden="true">→</span>
+                    <ArrowRight className="size-[18px]" aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -200,7 +200,7 @@ export function CinematicHero({
               <span
                 key={i}
                 data-active={active === i ? "" : undefined}
-                className="cine-dot block h-[3px] w-6 rounded-full bg-white/35 transition-all duration-500"
+                className="cine-dot block h-[3px] w-6 rounded-full bg-white/35 transition-colors duration-500"
               />
             ))}
           </div>

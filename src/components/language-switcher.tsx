@@ -89,9 +89,9 @@ export function LanguageMenu({ className }: { className?: string }) {
       <div
         id={menuId}
         hidden={!open}
-        className="absolute top-[calc(100%+0.6rem)] right-0 z-50 w-52 origin-top-right rounded-2xl border border-stone-200/80 bg-white p-1.5 shadow-[0_18px_48px_rgba(30,37,43,0.18)] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95"
+        className="absolute top-[calc(100%+0.6rem)] right-0 z-50 w-52 origin-top-right rounded-2xl border border-stone-200/80 bg-white p-1.5 shadow-md motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95"
       >
-        <p className="px-3 pt-2 pb-1.5 text-[11px] font-semibold tracking-[0.12em] text-stone-500 uppercase">{t.language}</p>
+        <p className="px-3 pt-2 pb-1.5 text-xs font-medium text-stone-500">{t.language}</p>
         <ul onKeyDown={onMenuKey}>
           {LANGS.map((l) => (
             <li key={l}>
@@ -110,7 +110,7 @@ export function LanguageMenu({ className }: { className?: string }) {
                   l === lang && "text-brand-terracotta-dark",
                 )}
               >
-                <span className="flex h-7 w-9 items-center justify-center rounded-md bg-stone-100 text-[11px] font-bold tracking-wide text-stone-600 uppercase">
+                <span className="flex h-7 w-9 items-center justify-center rounded-md bg-stone-100 text-xs font-semibold text-stone-600 uppercase">
                   {l}
                 </span>
                 <span className="flex-1">{LANG_NAME[l]}</span>

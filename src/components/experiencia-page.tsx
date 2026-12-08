@@ -118,7 +118,7 @@ export function ExperienciaPage({ exp, lang }: { exp: Experiencia; lang: Lang })
             <span className="hero-up hero-up-1 inline-flex rounded-md bg-brand-terracotta px-3.5 py-1 text-xs font-semibold">
               {cat[exp.categoria]}
             </span>
-            <h1 className="hero-up hero-up-1 mt-4 max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-balance drop-shadow-md sm:text-5xl lg:text-6xl">
+            <h1 className="hero-up hero-up-1 mt-4 max-w-4xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance drop-shadow-md sm:text-5xl lg:text-6xl">
               {c.title}
             </h1>
             <p className="hero-up hero-up-2 mt-4 max-w-2xl text-lg text-stone-100 drop-shadow sm:text-xl">
@@ -256,7 +256,7 @@ export function ExperienciaPage({ exp, lang }: { exp: Experiencia; lang: Lang })
 
             <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
               {relacionadas.map((r, i) => (
-                <Reveal key={r.slug} delay={i * 120} className="od-lift">
+                <Reveal key={r.slug} delay={i * 120}>
                   <Link
                     href={localePath(lang, `/experiencias/${r.slug}`)}
                     className="group flex h-full flex-col overflow-clip rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
@@ -268,7 +268,7 @@ export function ExperienciaPage({ exp, lang }: { exp: Experiencia; lang: Lang })
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         loading="lazy"
-                        className="od-media zoom-child object-cover"
+                        className="object-cover"
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-6">

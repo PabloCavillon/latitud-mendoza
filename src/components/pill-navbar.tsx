@@ -51,7 +51,7 @@ export function PillNavbar() {
   }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-[max(1.25rem,env(safe-area-inset-top))]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_10px_36px_rgba(30,37,43,0.16)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-stone-200 bg-white p-1 shadow-sm">
         <a href={onHome ? "#inicio" : localePath(lang, "/")} className="group flex min-w-0 items-center gap-3 pl-2" aria-label={copy.homeLabel}>
           <span className="compass-child flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 ring-1 ring-stone-300">
             <Image src="/img/rosa-vientos.jpg" alt="" width={44} height={44} suppressHydrationWarning className="h-full w-full object-contain" priority />
@@ -60,7 +60,7 @@ export function PillNavbar() {
             <span className="block truncate text-sm font-semibold whitespace-nowrap text-slate-900 min-[420px]:text-base sm:text-lg">
               Latitud Mendoza
             </span>
-            <span className="block truncate text-[11px] font-semibold whitespace-nowrap text-brand-terracotta-dark">
+            <span className="block truncate text-xs font-medium whitespace-nowrap text-brand-terracotta-dark">
               {copy.brandTagline}
             </span>
           </span>
@@ -149,7 +149,7 @@ export function PillNavbar() {
                   <MessageCircle className="size-[18px]" aria-hidden="true" />
                   {copy.sheetCta}
                 </SheetClose>
-                <p className="mt-6 px-3 pb-2 text-[11px] font-semibold tracking-[0.12em] text-stone-500 uppercase">{copy.language}</p>
+                <p className="mt-6 px-3 pb-2 text-xs font-medium text-stone-500">{copy.language}</p>
                 <LanguageSegmented />
               </nav>
             </SheetContent>

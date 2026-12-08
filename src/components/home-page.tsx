@@ -240,7 +240,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "group/down h-13 rounded-full border-white/80 bg-black/15 px-8 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-brand-charcoal max-sm:w-full",
+                      "group/down h-13 rounded-full border-white/80 bg-brand-charcoal/60 px-8 text-sm font-semibold text-white hover:bg-white hover:text-brand-charcoal max-sm:w-full",
                   })}
                 >
                   {t.hero.cta2027}
@@ -271,7 +271,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             ].map((s, i) => (
               <div
                 key={s.label}
-                className={`od-lift flex flex-col-reverse items-center px-3 py-4 text-center ${i > 0 ? "lg:border-l lg:border-[#e2d2bd]" : ""} ${i % 2 === 1 ? "max-lg:border-l max-lg:border-[#e2d2bd]" : ""}`}
+                className={` flex flex-col-reverse items-center px-3 py-4 text-center ${i > 0 ? "lg:border-l lg:border-[#e2d2bd]" : ""} ${i % 2 === 1 ? "max-lg:border-l max-lg:border-[#e2d2bd]" : ""}`}
               >
                 <dt className="mt-2 text-xs font-semibold text-stone-600">{s.label}</dt>
                 <dd className="text-3xl font-semibold tracking-tight text-slate-900 tabular-nums sm:text-5xl">{s.value}</dd>
@@ -293,7 +293,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 const c = t.wines.cards[w.key];
                 const title = w.key === "uco" ? UCO_TITLE[lang] : w.title;
                 return (
-                <Reveal key={w.key} delay={i * 120} className="od-lift">
+                <Reveal key={w.key} delay={i * 120}>
                   <Card className="group relative h-full gap-0 overflow-clip rounded-2xl border-stone-200/80 bg-white py-0 shadow-sm transition-shadow duration-300 hover:shadow-xl">
                     <div className="relative h-56 overflow-clip">
                       <Image
@@ -303,7 +303,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         loading="lazy"
                         suppressHydrationWarning
-                        className="od-media zoom-child object-cover"
+                        className="object-cover"
                       />
                       <Badge className="absolute bottom-3 left-4 h-auto rounded-md bg-brand-terracotta px-3 py-1 text-[11px] font-semibold text-white shadow-md hover:bg-brand-terracotta">
                         {c.tag}
@@ -358,7 +358,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* Temporada 2027 */}
-        <section id="salidas-2027" className="od-curtain scroll-mt-24 bg-brand-teal py-20 text-white lg:py-28">
+        <section id="salidas-2027" className="scroll-mt-24 bg-brand-teal py-20 text-white lg:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <SectionTitle
               light
@@ -367,13 +367,13 @@ export function HomePage({ lang }: { lang: Lang }) {
             />
 
             <div className="od-stagger mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              <Reveal className="od-lift">
+              <Reveal>
                 <article className="relative flex h-full flex-col rounded-2xl border border-white/15 bg-brand-teal-dark p-7 sm:p-8">
                   <Badge className="absolute -top-3.5 left-7 z-10 h-auto rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 shadow-md hover:bg-white">
                     {t.season2027.camboriu.badge}
                   </Badge>
                   <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/10] overflow-hidden rounded-t-2xl sm:-mx-8 sm:-mt-8">
-                    <Image src="/img/playa.webp" alt={t.season2027.camboriu.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="od-media object-cover" />
+                    <Image src="/img/playa.webp" alt={t.season2027.camboriu.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="object-cover" />
                   </div>
                   <h3 className="mt-3 text-xl font-semibold sm:text-2xl">Camboriú</h3>
                   <p className="mt-1.5 text-sm font-semibold text-teal-100/90">
@@ -416,13 +416,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </article>
               </Reveal>
 
-              <Reveal delay={120} className="od-lift">
+              <Reveal delay={120}>
                 <article className="relative flex h-full flex-col rounded-2xl border border-white/15 bg-brand-teal-dark p-7 sm:p-8">
                   <Badge className="absolute -top-3.5 left-7 z-10 h-auto rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 shadow-md hover:bg-white">
                     {t.season2027.brasil.badge}
                   </Badge>
                   <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/10] overflow-hidden rounded-t-2xl sm:-mx-8 sm:-mt-8">
-                    <Image src="/img/brasil-aereo.avif" alt={t.season2027.brasil.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="od-media object-cover" />
+                    <Image src="/img/brasil-aereo.avif" alt={t.season2027.brasil.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="object-cover" />
                   </div>
                   <h3 className="mt-3 text-xl font-semibold sm:text-2xl">{t.season2027.brasil.title}</h3>
                   <p className="mt-1.5 text-sm font-semibold text-teal-100/90">
@@ -463,13 +463,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </article>
               </Reveal>
 
-              <Reveal delay={240} className="od-lift md:col-span-2 lg:col-span-1">
+              <Reveal delay={240} className="md:col-span-2 lg:col-span-1">
                 <article className="relative flex h-full flex-col rounded-2xl border border-white/15 bg-brand-teal-dark p-7 sm:p-8">
                   <Badge className="absolute -top-3.5 left-7 z-10 h-auto rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-teal shadow-md tabular-nums hover:bg-white">
                     {t.season2027.norte.badge}
                   </Badge>
                   <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/10] overflow-hidden rounded-t-2xl sm:-mx-8 sm:-mt-8">
-                    <Image src="/img/norte.jpg" alt={t.season2027.norte.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="od-media object-cover" />
+                    <Image src="/img/norte.jpg" alt={t.season2027.norte.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="object-cover" />
                   </div>
                   <h3 className="mt-3 text-xl font-semibold sm:text-2xl">{t.season2027.norte.title}</h3>
                   <p className="mt-1.5 text-sm font-semibold text-teal-100/90">
@@ -531,7 +531,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               {t.seasons.items.map((season, i) => {
                 const Icon = SEASON_ICONS[i];
                 return (
-                  <Reveal key={season.title} delay={i * 120} className="od-lift">
+                  <Reveal key={season.title} delay={i * 120}>
                     <article className="group flex h-full flex-col rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-7">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-sand-muted text-brand-terracotta">
                         <Icon className="size-5" aria-hidden="true" />
@@ -561,7 +561,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             />
 
             <div className="od-stagger mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-              <Reveal className="od-lift">
+              <Reveal>
                 <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-md transition-shadow duration-300 hover:shadow-xl">
                   <div className="group/img relative aspect-[16/9] overflow-hidden rounded-t-2xl">
                       <Image src="/img/estadio.webp" alt={t.events.river.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" loading="lazy" className="object-cover transition-transform duration-700 group-hover/img:scale-105" />
@@ -595,7 +595,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </Card>
               </Reveal>
 
-              <Reveal delay={120} className="od-lift">
+              <Reveal delay={120}>
                 <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-md transition-shadow duration-300 hover:shadow-xl">
                   <div className="group/img relative aspect-[16/9] overflow-hidden rounded-t-2xl">
                       <Image src="/img/sunset.png" alt={t.events.sunset.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" loading="lazy" className="object-cover transition-transform duration-700 group-hover/img:scale-105" />
@@ -635,7 +635,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* Quiénes somos */}
         <section id="nosotros" className="scroll-mt-24 py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-            <Reveal className="od-lift">
+            <Reveal>
               <p className="text-xs font-semibold text-brand-terracotta">{t.about.eyebrow}</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-slate-900 sm:text-4xl lg:text-[2.75rem]">
                 {t.about.title}
@@ -649,7 +649,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </p>
             </Reveal>
 
-            <Reveal delay={120} className="od-lift">
+            <Reveal delay={120}>
               <Card className="gap-0 rounded-2xl border-stone-200/80 bg-brand-sand-muted py-0 shadow-sm">
                 <CardContent className="p-7">
                   <h3 className="text-lg font-semibold text-slate-900">{t.about.listTitle}</h3>
@@ -675,7 +675,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               subtitle={t.reviews.subtitle}
             />
 
-            <Reveal className="od-lift mx-auto mt-10 flex max-w-3xl flex-col items-center gap-5 text-center">
+            <Reveal className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-5 text-center">
               <p className="flex items-center gap-3">
                 <span className="text-5xl font-semibold tracking-tight text-slate-900 tabular-nums">{lang === "en" ? "4.8" : "4,8"}</span>
                 <span className="text-left">
@@ -694,7 +694,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
             <div className="od-stagger mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
               {t.reviews.items.map((r, i) => (
-                <Reveal key={r.name} delay={i * 120} className="od-lift">
+                <Reveal key={r.name} delay={i * 120}>
                   <Card className="h-full gap-0 rounded-2xl border-stone-200/80 bg-white py-0 shadow-sm">
                     <CardContent className="h-full p-7">
                       <figure className="flex h-full flex-col">
@@ -714,7 +714,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
 
-            <Reveal className="od-lift mt-10 text-center">
+            <Reveal className="mt-10 text-center">
               <a
                 href={MAPS_URL}
                 target="_blank"
@@ -737,7 +737,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="mx-auto max-w-5xl px-5 sm:px-6">
             <SectionTitle title={t.faq.title} />
 
-            <Reveal className="od-lift mt-10">
+            <Reveal className="mt-10">
               <Accordion defaultValue={["q1"]} className="w-full gap-4">
                 {t.faq.items.map((faq, i) => (
                   <AccordionItem
@@ -761,7 +761,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* Contacto */}
         <section id="contacto" className="scroll-mt-24 border-t border-stone-200/80 bg-white py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
-            <Reveal className="od-lift">
+            <Reveal>
               <div className="group relative aspect-[4/3] overflow-clip rounded-2xl border border-stone-200/80 shadow-xl">
                 <Image
                   src="/img/local.jpg"
@@ -770,7 +770,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   loading="lazy"
                   suppressHydrationWarning
-                  className="od-unveil zoom-child object-cover"
+                  className="object-cover"
                 />
               </div>
               <p className="mt-4 flex items-center gap-2 text-sm text-stone-600">
@@ -779,7 +779,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </p>
             </Reveal>
 
-            <Reveal delay={120} className="od-lift">
+            <Reveal delay={120}>
               <h2 className="text-3xl font-semibold tracking-tight text-balance text-slate-900 sm:text-4xl lg:text-[2.75rem]">
                 {t.contact.title}
               </h2>
@@ -885,10 +885,10 @@ export function HomePage({ lang }: { lang: Lang }) {
             sizes="100vw"
             loading="lazy"
             suppressHydrationWarning
-            className="od-kenburns closing-media object-cover object-center"
+            className="closing-media object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/45" aria-hidden="true" />
-          <Reveal className="od-lift relative mx-auto max-w-4xl px-5 text-center text-white sm:px-6">
+          <Reveal className="relative mx-auto max-w-4xl px-5 text-center text-white sm:px-6">
             <h2 className="text-3xl font-semibold tracking-tight text-balance drop-shadow-md sm:text-5xl">
               {t.closing.title}
             </h2>
