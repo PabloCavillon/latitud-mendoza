@@ -35,7 +35,6 @@
   --color-brand-teal-dark: #083636;
   --color-brand-gold: #c9a24b;
   --color-brand-charcoal: #1e252b;
-  --font-serif: var(--font-playfair);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -242,14 +241,132 @@ html {
   display: none;
 }
 
-/* Hover carries on the child, never the hovered element itself (animate.md) */
+/* Unslop: sin parallax atado al scroll ni hover:scale en tarjetas. */
+
+/* Overdrive: coreografía atada al scroll con CSS puro. Todo es mejora
+   progresiva: sin soporte o con movimiento reducido queda la página actual. */
 @media (prefers-reduced-motion: no-preference) {
-  .zoom-child {
-    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  @supports (animation-timeline: view()) {
+    /* El contenido del hero se despide al empezar a scrollear. */
+    .od-hero-copy {
+      animation: od-hero-exit linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90vh;
+    }
+    @keyframes od-hero-exit {
+      to {
+        opacity: 0;
+        translate: 0 -3rem;
+      }
+    }
+
+    /* Bloques que suben y se asientan al entrar en pantalla. */
+    .od-lift {
+      animation: od-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes od-lift {
+      from {
+        opacity: 0.55;
+        translate: 0 1.5rem;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    /* Las fotos se asientan (zoom-out lento) al entrar. */
+    .od-media {
+      animation: od-media linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes od-media {
+      from {
+        scale: 1.08;
+      }
+      to {
+        scale: 1;
+      }
+    }
+
+    /* Foto grande que se descubre como una cortina. */
+    .od-unveil {
+      animation: od-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes od-unveil {
+      from {
+        clip-path: inset(5% 4% 5% 4%);
+        scale: 1.04;
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+        scale: 1;
+      }
+    }
+
+    /* Títulos y reglas que se dibujan. */
+    .od-title {
+      animation: od-title linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    @keyframes od-title {
+      from {
+        opacity: 0.5;
+        translate: 0 1rem;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .od-rule {
+      animation: od-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 70%;
+    }
+    @keyframes od-rule {
+      from {
+        scale: 0 1;
+      }
+    }
+
+    /* Cierre: un Ken Burns lento mientras la foto cruza la pantalla. */
+    .od-kenburns {
+      animation: od-kenburns linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes od-kenburns {
+      from {
+        scale: 1.12;
+      }
+      to {
+        scale: 1;
+      }
+    }
   }
-  .group:hover .zoom-child {
-    transform: scale(1.05);
+}
+
+/* Escalonado entre tarjetas hermanas (solo donde comparten fila). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .od-stagger > :nth-child(2) {
+      animation-range: entry 12% entry 82%;
+    }
+    .od-stagger > :nth-child(3) {
+      animation-range: entry 24% entry 94%;
+    }
   }
+}
+
+/* Rosa de los vientos: giro completo al hover (respeta reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
   .compass-child {
     transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -266,5 +383,51 @@ html {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Adaptación a impresión: en papel la página es un documento de texto legible,
+   sin chrome fijo, animaciones, fondos oscuros ni fotos que gasten tinta. */
+@media print {
+  header,
+  .scroll-progress,
+  .sr-only {
+    display: none !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main section {
+    min-height: 0 !important;
+    padding-block: 1.5rem !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main img {
+    display: none !important;
+  }
+  main * {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #999 !important;
+  }
+  main a {
+    text-decoration: underline;
+  }
+  /* Sin hover ni scroll en papel: el detalle plegado se imprime completo. */
+  details > summary {
+    display: none !important;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00.000Z",
+  "title": "Design System: Latitud Mendoza",
+  "extensions": {
+    "colorMeta": {
+      "terracotta": { "role": "primary", "displayName": "Trail Terracotta", "canonical": "#b35338", "tonalRamp": ["#3d1a12", "#6b2c1e", "#8a3a28", "#9a442d", "#b35338", "#c9765c", "#e0a892", "#f5d9cf"] },
+      "terracotta-deep": { "role": "primary", "displayName": "Cellar Rust", "canonical": "#9a442d" },
+      "andean-teal": { "role": "secondary", "displayName": "Andean Teal", "canonical": "#0c4a4a", "tonalRamp": ["#031414", "#062626", "#083636", "#0c4a4a", "#146060", "#2f8080", "#6fb0b0", "#c7e2e2"] },
+      "andean-teal-deep": { "role": "secondary", "displayName": "Teal Shadow", "canonical": "#083636" },
+      "sun-gold": { "role": "tertiary", "displayName": "Sun Gold", "canonical": "#c9a24b", "tonalRamp": ["#3b2d0f", "#6a5220", "#937233", "#b0893d", "#c9a24b", "#d8b96f", "#e8d19b", "#f5e9c8"] },
+      "warm-sand": { "role": "neutral", "displayName": "Warm Sand", "canonical": "#e6d4b2", "tonalRamp": ["#4a3d24", "#7a6640", "#a98f5c", "#c9b184", "#e6d4b2", "#eee0c7", "#f5ecdc", "#fbf7ef"] },
+      "sand-deep": { "role": "neutral", "displayName": "Sand Deep", "canonical": "#dbbe90" },
+      "sand-wash": { "role": "neutral", "displayName": "Sand Wash", "canonical": "#f5ede2", "tonalRamp": ["#3a352e", "#6a6157", "#948a7d", "#c2b8aa", "#e9e2d8", "#f5ede2", "#faf8f5", "#fffdfb"] },
+      "cream-paper": { "role": "neutral", "displayName": "Cream Paper", "canonical": "#faf8f5", "tonalRamp": ["#3a352e", "#6a6157", "#948a7d", "#c2b8aa", "#e9e2d8", "#f5ede2", "#faf8f5", "#fffdfb"] },
+      "ivory": { "role": "neutral", "displayName": "Ivory", "canonical": "#fff7e8", "tonalRamp": ["#4d3f22", "#806b3c", "#b39a5f", "#d9c28a", "#efe0b8", "#fff7e8", "#fffbf4", "#ffffff"] },
+      "charcoal-ink": { "role": "neutral", "displayName": "Charcoal Ink", "canonical": "#1e252b", "tonalRamp": ["#0a0d0f", "#12181c", "#1e252b", "#2b343b", "#3f4a52", "#5c686f", "#8b959b", "#c8ced1"] },
+      "stone-hairline": { "role": "neutral", "displayName": "Stone Hairline", "canonical": "#e9ddcd" },
+      "stone-hairline-deep": { "role": "neutral", "displayName": "Stone Hairline Deep", "canonical": "#e2d2bd" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and closing headlines only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and major page headings." },
+      "title": { "displayName": "Title", "purpose": "Card names and accordion prompts." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy at a readable measure." },
+      "label": { "displayName": "Label", "purpose": "Badges, price notes and the nav descriptor." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)", "purpose": "Every white or sand card at rest." },
+      { "name": "card-hover", "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)", "purpose": "The only hover feedback on cards." },
+      { "name": "nav-glass", "value": "0 10px 36px rgba(30, 37, 43, 0.16)", "purpose": "The fixed frosted pill header." },
+      { "name": "action-lift", "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)", "purpose": "Primary CTAs and price badges." }
+    ],
+    "motion": [
+      { "name": "ease-hero", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Hero entrance (0.9s–1s) and scroll-linked lifts." },
+      { "name": "ease-compass", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The 900ms full rotation of the compass mark on hover." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "420px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Terracotta pill for the main action on a view, usually WhatsApp.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>Consultar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 9999px; background: var(--color-brand-terracotta, #b35338); color: var(--color-primary-foreground, #fff7e8); font-family: var(--font-sans, system-ui, sans-serif); font-size: .875rem; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); transition: background-color .2s ease; } .ds-btn-primary:hover { background: var(--color-brand-terracotta-dark, #9a442d); } .ds-btn-primary:focus-visible { outline: 3px solid #b35338; outline-offset: 2px; } .ds-btn-primary svg { width: 1.125rem; height: 1.125rem; }"
+    },
+    {
+      "name": "Sand Button",
+      "kind": "button",
+      "refersTo": "button-sand",
+      "description": "Warm sand pill used on dark photo and teal surfaces.",
+      "html": "<button class=\"ds-btn-sand\">Rutas del vino</button>",
+      "css": ".ds-btn-sand { display: inline-flex; align-items: center; justify-content: center; height: 3rem; padding: 0 1.5rem; border: 0; border-radius: 9999px; background: var(--color-brand-sand, #e6d4b2); color: #0f172a; font-family: var(--font-sans, system-ui, sans-serif); font-size: .875rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); transition: background-color .2s ease; } .ds-btn-sand:hover { background: var(--color-brand-sand-dark, #dbbe90); } .ds-btn-sand:focus-visible { outline: 3px solid #e6d4b2; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Ink Button",
+      "kind": "button",
+      "refersTo": "button-outline-ink",
+      "description": "Charcoal-outlined pill that inverts on hover; secondary action on light surfaces.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Seguinos en Instagram</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 3.5rem; padding: 0 2rem; border: 2px solid var(--color-brand-charcoal, #1e252b); border-radius: 9999px; background: transparent; color: var(--color-brand-charcoal, #1e252b); font-family: var(--font-sans, system-ui, sans-serif); font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s ease, color .2s ease; } .ds-btn-outline:hover { background: var(--color-brand-charcoal, #1e252b); color: #fff; } .ds-btn-outline:focus-visible { outline: 3px solid #b35338; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Badge",
+      "kind": "chip",
+      "refersTo": "badge-accent",
+      "description": "Small terracotta tag on imagery, or inverted white on the teal band.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge\">Bodega boutique</span><span class=\"ds-badge ds-badge--invert\">Cupos limitados</span></div>",
+      "css": ".ds-badges { display: flex; gap: .5rem; flex-wrap: wrap; } .ds-badge { display: inline-flex; align-items: center; height: 1.5rem; padding: .25rem .75rem; border-radius: var(--radius-md, .6rem); background: var(--color-brand-terracotta, #b35338); color: #fff; font-family: var(--font-sans, system-ui, sans-serif); font-size: 11px; font-weight: 600; letter-spacing: .01em; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); } .ds-badge--invert { background: #fff; color: #0f172a; }"
+    },
+    {
+      "name": "Tour Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "White 2xl card with a media header, price and terracotta CTA.",
+      "html": "<article class=\"ds-tour-card\"><div class=\"ds-tour-media\"><span class=\"ds-badge\">Bodega boutique</span></div><div class=\"ds-tour-body\"><h3 class=\"ds-tour-title\">Mendoza Boutique</h3><p class=\"ds-tour-text\">Bodegas boutique y artesanales, olivícola y almuerzo en bodega.</p><div class=\"ds-tour-foot\"><p class=\"ds-tour-price\"><span>Por pasajero · base doble</span><strong>$110.000</strong></p><button class=\"ds-btn-primary\">Consultar</button></div></div></article>",
+      "css": ".ds-tour-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgb(231 229 228 / 0.8); border-radius: var(--radius-2xl, 1.35rem); background: #fff; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1); font-family: var(--font-sans, system-ui, sans-serif); transition: box-shadow .3s ease; } .ds-tour-card:hover { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); } .ds-tour-media { position: relative; height: 10rem; display: flex; align-items: flex-end; padding: 1rem 1.25rem; background: linear-gradient(135deg, #dbbe90, #b35338); } .ds-tour-media .ds-badge { border-radius: var(--radius-md, .6rem); } .ds-tour-body { display: flex; flex-direction: column; flex: 1; padding: 1.75rem; } .ds-tour-title { margin: 0; font-size: 1.25rem; font-weight: 600; color: #0f172a; } .ds-tour-text { margin: .625rem 0 0; font-size: .875rem; line-height: 1.6; color: #57534e; } .ds-tour-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.5rem; } .ds-tour-price { display: flex; flex-direction: column; margin: 0; line-height: 1; } .ds-tour-price span { margin-bottom: .375rem; font-size: .75rem; font-weight: 600; color: #78716c; } .ds-tour-price strong { font-size: 1.5rem; font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Nav Pill Links",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Frosted floating nav bar with active scrollspy pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Vinos</a><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Salidas 2027</a><a class=\"ds-nav-link\" href=\"#\">Eventos</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: .25rem; padding: .5rem; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 9999px; background: rgb(255 255 255 / 0.9); box-shadow: 0 10px 36px rgba(30, 37, 43, 0.16); backdrop-filter: blur(12px); font-family: var(--font-sans, system-ui, sans-serif); } .ds-nav-link { padding: .375rem .75rem; border-radius: 9999px; color: #334155; font-size: .875rem; font-weight: 600; text-decoration: none; transition: color .2s ease, background-color .2s ease; } .ds-nav-link:hover { color: var(--color-brand-terracotta, #b35338); } .ds-nav-link--active { background: var(--color-brand-sand-muted, #f5ede2); color: var(--color-brand-terracotta-dark, #9a442d); }"
+    },
+    {
+      "name": "Accordion Item",
+      "kind": "custom",
+      "description": "White 2xl FAQ row with a rotating chevron.",
+      "html": "<details class=\"ds-acc\" open><summary class=\"ds-acc-trigger\">¿Qué incluye un tour de vinos?<svg class=\"ds-acc-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p class=\"ds-acc-body\">Traslado con conductor, visitas y degustaciones en bodegas, más el almuerzo según la salida elegida.</p></details>",
+      "css": ".ds-acc { border: 1px solid rgb(231 229 228 / 0.8); border-radius: var(--radius-2xl, 1.35rem); background: #fff; padding: 0 1.5rem; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1); font-family: var(--font-sans, system-ui, sans-serif); } .ds-acc-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; list-style: none; cursor: pointer; font-size: 1rem; font-weight: 600; color: #0f172a; } .ds-acc-trigger::-webkit-details-marker { display: none; } .ds-acc-trigger:hover { color: var(--color-brand-terracotta, #b35338); } .ds-acc-chev { width: 1rem; height: 1rem; flex-shrink: 0; transition: transform .2s ease; } .ds-acc[open] .ds-acc-chev { transform: rotate(180deg); } .ds-acc-body { margin: 0; padding-bottom: 1.5rem; max-width: 55ch; font-size: .9375rem; line-height: 1.65; color: #57534e; }"
+    },
+    {
+      "name": "Contact Icon Circle",
+      "kind": "custom",
+      "description": "Round sand-wash tile that holds a terracotta contact icon.",
+      "html": "<span class=\"ds-contact-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg></span>",
+      "css": ".ds-contact-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border: 1px solid #e9ddcd; border-radius: 9999px; background: var(--color-brand-sand-muted, #f5ede2); color: var(--color-brand-terracotta, #b35338); } .ds-contact-icon svg { width: 1.125rem; height: 1.125rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Trailhead Postcard",
+    "overview": "A travel agency storefront rendered as a stack of warm postcards: sun-baked sand and rust terracotta on cream paper, a deep Andean teal for the one night-time band, and full-bleed photography of vineyards, mountains and the local office doing the persuading. The system reads as friendly and regional rather than corporate-luxury. It trusts real places and real prices over abstraction, and keeps a single accent voice so the photos stay the loudest thing on the page. Density is editorial and generous: wide section padding, centered headline blocks, three-up card grids, and long-form Spanish copy at comfortable measure. Type is one family doing all the work through weight and size; shapes are soft and rounded, with pill actions and 2xl content cards, so the interface feels hand-cut and hospitable.",
+    "keyCharacteristics": [
+      "Warm cream ground with terracotta as the only saturated accent on light surfaces",
+      "Full-bleed Andean photography, always with a dark gradient for legible white text",
+      "One typeface (Plus Jakarta Sans), hierarchy by weight and size",
+      "Pill actions, 2xl content cards, soft resting shadows that lift on hover",
+      "Teal reserved for the single 2027 departures band; gold only for star ratings"
+    ],
+    "rules": [
+      { "name": "The One Warm Accent Rule", "body": "Terracotta is the only saturated accent on light surfaces. Teal appears once, on the 2027 band; gold only on stars. If a screen needs a second accent, it needs less, not more.", "section": "colors" },
+      { "name": "The Cream Ground Rule", "body": "Light sections sit on cream (#faf8f5) or sand wash (#f5ede2). Pure white is reserved for cards and the frosted nav pill, never as a page background.", "section": "colors" },
+      { "name": "The Single Voice Rule", "body": "One family across display, body and labels. Hierarchy is weight and size only; never add a second typeface for display.", "section": "typography" },
+      { "name": "The Lift-Only Rule", "body": "Cards respond to hover with a shadow change, never with a scale or parallax transform.", "section": "elevation" },
+      { "name": "The Pill for Action Rule", "body": "If it can be clicked to act, it is a pill. If it holds content, it is 2xl. Nothing that acts gets a square corner.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep the cream ground (#faf8f5) under light sections and sand wash (#f5ede2) for banded sections and the footer.",
+      "Do reserve terracotta for the single primary action and the active accent on any view.",
+      "Do set every price and count in tabular-nums.",
+      "Do ship motion as progressive enhancement behind prefers-reduced-motion.",
+      "Do put white text on photography only over a dark gradient.",
+      "Do use text-balance on headlines and text-wrap: pretty on paragraphs."
+    ],
+    "donts": [
+      "Don't add a second typeface or a separate display font.",
+      "Don't use hover:scale or scroll-bound parallax on cards.",
+      "Don't introduce dark surfaces beyond the teal departures band and the photo-overlaid hero/closing.",
+      "Don't use pure black; the darkest surface is stone-900 or charcoal (#1e252b).",
+      "Don't square off an action element or use more than one saturated accent per screen."
+    ]
+  }
+}

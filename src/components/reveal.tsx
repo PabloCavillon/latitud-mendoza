@@ -8,7 +8,6 @@ import type { ReactNode } from "react";
 export function Reveal({
   children,
   className,
-  delay: _delay,
 }: {
   children: ReactNode;
   className?: string;
