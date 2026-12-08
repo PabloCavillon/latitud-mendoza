@@ -209,11 +209,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       <div aria-hidden="true" className="scroll-progress fixed top-0 right-0 left-0 z-[60] h-[3px] origin-left bg-brand-terracotta" />
 
       <main id="inicio">
-        {/* Hero cinematográfico: la imagen avanza con el scroll y el texto cambia
-            por capítulo. Listo para cambiar las fotos por un video en frames (lib/cinema.ts). */}
+        {/* Hero: videos de fondo que se funden entre sí; el texto cambia con cada video (lib/cinema.ts). */}
         <CinematicHero
           alt={t.hero.alt}
-          scrollCue={t.cinema.scrollCue}
           chapters={t.cinema.chapters}
           intro={
             <div className="max-w-2xl text-white">

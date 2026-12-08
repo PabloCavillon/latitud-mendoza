@@ -19,10 +19,7 @@ export type HomeCopy = {
   };
   statsLabel: string;
   cinema: {
-    scrollCue: string;
     chapters: { eyebrow: string; title: string; cta?: { href: string; label: string } }[];
-    /** Frase que se enciende palabra por palabra. Las palabras con * van resaltadas. */
-    statement: string;
   };
   stats: { rating: string; guard: string; guardValue: string; installments: string; wineFrom: string };
   perPersonDouble: string;
@@ -144,7 +141,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       proofFrom: "Tours de vino desde {price}",
     },
     cinema: {
-      scrollCue: "Deslizá",
       chapters: [
         { eyebrow: "Rutas del vino", title: "Bodegas, copa en mano y almuerzo incluido" },
         {
@@ -158,7 +154,6 @@ export const HOME: Record<Lang, HomeCopy> = {
           cta: { href: "#salidas-2027", label: "Ver salidas 2027" },
         },
       ],
-      statement: "De la copa a la cordillera. Del Norte al mar. Tu próximo viaje sale de *Mendoza.*",
     },
     statsLabel: "Lo que ofrecemos",
     stats: {
@@ -400,7 +395,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       proofFrom: "Wine tours from {price}",
     },
     cinema: {
-      scrollCue: "Scroll",
       chapters: [
         { eyebrow: "Wine routes", title: "Wineries, glass in hand, lunch included" },
         {
@@ -414,7 +408,6 @@ export const HOME: Record<Lang, HomeCopy> = {
           cta: { href: "#salidas-2027", label: "See 2027 trips" },
         },
       ],
-      statement: "From the glass to the Andes. From the North to the sea. Your next trip starts in *Mendoza.*",
     },
     statsLabel: "What we offer",
     stats: {
@@ -656,7 +649,6 @@ export const HOME: Record<Lang, HomeCopy> = {
       proofFrom: "Passeios de vinho a partir de {price}",
     },
     cinema: {
-      scrollCue: "Role",
       chapters: [
         { eyebrow: "Rotas do vinho", title: "Vinícolas, taça na mão e almoço incluído" },
         {
@@ -670,7 +662,6 @@ export const HOME: Record<Lang, HomeCopy> = {
           cta: { href: "#salidas-2027", label: "Ver saídas 2027" },
         },
       ],
-      statement: "Da taça à cordilheira. Do Norte ao mar. Sua próxima viagem sai de *Mendoza.*",
     },
     statsLabel: "O que oferecemos",
     stats: {

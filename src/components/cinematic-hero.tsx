@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CINEMA_CHAPTER_IMAGES, CINEMA_FADE, CINEMA_VIDEOS } from "@/lib/cinema";
+import { CINEMA_FADE, CINEMA_FALLBACK_IMAGE, CINEMA_VIDEOS } from "@/lib/cinema";
 
 export type CinemaChapter = {
   eyebrow: string;
@@ -133,8 +133,6 @@ export function CinematicHero({
   alt: string;
   intro: ReactNode;
   chapters: CinemaChapter[];
-  /** Ya no se usa (el hero no depende del scroll); se acepta por compatibilidad. */
-  scrollCue?: string;
 }) {
   const [active, setActive] = useState(0);
   const slides = Math.max(1, CINEMA_VIDEOS.length);
@@ -144,7 +142,7 @@ export function CinematicHero({
     <section className="cine relative bg-stone-900" aria-label={alt}>
       <div className="cine-stage relative isolate flex min-h-svh overflow-hidden">
         <Image
-          src={CINEMA_VIDEOS[0]?.poster ?? CINEMA_CHAPTER_IMAGES[0]}
+          src={CINEMA_VIDEOS[0]?.poster ?? CINEMA_FALLBACK_IMAGE}
           alt={alt}
           fill
           sizes="100vw"
