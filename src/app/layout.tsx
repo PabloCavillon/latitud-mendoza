@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import { LocaleProvider } from "@/components/locale-provider";
+import { HOME } from "@/content/home";
 import "./globals.css";
 
 // Solo pesos usados: Jakarta 400–700 (800 no se usa).
@@ -21,17 +22,12 @@ export const viewport: Viewport = {
 // de Vercel (o NEXT_PUBLIC_SITE_URL si se define) y localhost en desarrollo.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Latitud Mendoza, Viajes y Turismo | Vinos, Brasil 2027 y Norte Argentino",
-  description:
-    "Agencia de viajes en Mendoza, Av. España 808. Tours de viñedos con almuerzo en bodega, Camboriú y Brasil 2027, Norte Argentino en Semana Santa y salidas especiales. Consultanos por WhatsApp: tu mejor viaje es el próximo.",
+  // Título y descripción por idioma: los define cada página (ver content/home.ts).
+  title: HOME.es.meta.title,
+  description: HOME.es.meta.description,
   openGraph: {
-    title: "Latitud Mendoza, Viajes y Turismo",
-    description:
-      "Viñedos de Mendoza con la cordillera, tours de bodegas y salidas 2027: Camboriú desde USD 850, Brasil aéreo y Norte Argentino desde $950.000. Guardia 24 hs durante tu viaje.",
-    type: "website",
-    locale: "es_AR",
     siteName: "Latitud Mendoza",
-    images: [{ url: HERO_IMG, alt: "Viñedos de Mendoza con la Cordillera de los Andes nevada" }],
+    images: [{ url: HERO_IMG, alt: HOME.es.meta.ogAlt }],
   },
   twitter: {
     card: "summary_large_image",

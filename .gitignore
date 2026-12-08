@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hero: frames viejos sin usar y videos originales pesados (se usan las versiones -web/-mobile)
+/public/frames/
+/public/vid/vinedo.mp4
+/public/vid/vino.mp4
+/public/vid/sunset.mp4

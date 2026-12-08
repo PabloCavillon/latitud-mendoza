@@ -431,3 +431,85 @@ html {
     break-after: avoid;
   }
 }
+/* ===== Cine: hero de una pantalla con videos que se funden ===== */
+.cine-clip {
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+.cine-clip[data-on] {
+  opacity: 1;
+}
+/* Textos: cambian junto con cada video, con el mismo fundido. */
+.cine-slide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease,
+    visibility 0s 0.9s;
+}
+.cine-slide[data-on] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 1.1s ease 0.4s,
+    transform 1.1s ease 0.4s,
+    visibility 0s;
+}
+/* Viñeta suave para que el texto respire sobre cualquier imagen. */
+.cine-grain {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+}
+.cine-dot[data-active] {
+  width: 2.75rem;
+  background: var(--color-brand-sand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-video,
+  .cine-dots {
+    display: none !important;
+  }
+  .cine-slide {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ===== Frase que se enciende palabra por palabra ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .statement {
+      height: 220svh;
+      view-timeline: --statement block;
+    }
+    .statement-word {
+      opacity: 0.14;
+      animation: statement-word linear both;
+      animation-timeline: --statement;
+      animation-range: contain var(--a) contain var(--b);
+    }
+    @keyframes statement-word {
+      to {
+        opacity: 1;
+      }
+    }
+    /* La sección 2027 entra como un telón que se abre. */
+    .od-curtain {
+      animation: od-curtain linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes od-curtain {
+      from {
+        clip-path: inset(0 5% 0 5% round 2.5rem);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 0);
+      }
+    }
+  }
+}

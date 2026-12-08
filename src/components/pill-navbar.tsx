@@ -18,30 +18,18 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useLang } from "@/components/locale-provider";
-import { waHref, waMessage, type Lang } from "@/lib/i18n";
+import { LanguageMenu, LanguageSegmented } from "@/components/language-switcher";
+import { NAV_LINKS as LINKS, UI } from "@/content/ui";
+import { homeAnchor, localePath, waHref, waMessage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const LINKS = [
-  { href: "#vinos", es: "Vinos", en: "Wines", pt: "Vinhos" },
-  { href: "#salidas-2027", es: "Salidas 2027", en: "2027 trips", pt: "Viagens 2027" },
-  { href: "#eventos", es: "Eventos", en: "Events", pt: "Eventos" },
-  { href: "#opiniones", es: "Opiniones", en: "Reviews", pt: "Avaliações" },
-  { href: "#contacto", es: "Contacto", en: "Contact", pt: "Contato" },
-];
-
-const UI = {
-  es: { cta: "Consultar", sheetCta: "Consultar por WhatsApp", lang: "Idioma" },
-  en: { cta: "Contact", sheetCta: "Chat on WhatsApp", lang: "Language" },
-  pt: { cta: "Contato", sheetCta: "Falar no WhatsApp", lang: "Idioma" },
-} satisfies Record<Lang, { cta: string; sheetCta: string; lang: string }>;
 
 export function PillNavbar() {
   const [active, setActive] = useState<string>("");
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   const pathname = usePathname();
-  // En las páginas internas los links apuntan a las secciones de la home.
-  const onHome = pathname === "/";
-  const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
+  // En las páginas internas los links apuntan a las secciones de la home del mismo idioma.
+  const onHome = pathname === localePath(lang, "/");
+  const hrefFor = (hash: string) => (onHome ? hash : homeAnchor(lang, hash));
   const copy = UI[lang];
   const waCta = waHref(waMessage(lang, "general"));
 
@@ -64,7 +52,7 @@ export function PillNavbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-[max(1.25rem,env(safe-area-inset-top))]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/70 bg-white/90 p-1 shadow-[0_10px_36px_rgba(30,37,43,0.16)] backdrop-blur-md">
-        <a href={onHome ? "#inicio" : "/"} className="group flex min-w-0 items-center gap-3 pl-2" aria-label="Latitud Mendoza, inicio">
+        <a href={onHome ? "#inicio" : localePath(lang, "/")} className="group flex min-w-0 items-center gap-3 pl-2" aria-label={copy.homeLabel}>
           <span className="compass-child flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 ring-1 ring-stone-300">
             <Image src="/img/rosa-vientos.jpg" alt="" width={44} height={44} suppressHydrationWarning className="h-full w-full object-contain" priority />
           </span>
@@ -73,12 +61,12 @@ export function PillNavbar() {
               Latitud Mendoza
             </span>
             <span className="block truncate text-[11px] font-semibold whitespace-nowrap text-brand-terracotta-dark">
-              Viajes y turismo
+              {copy.brandTagline}
             </span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Principal">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label={copy.mainNav}>
           {LINKS.map((link) => (
             <a
               key={link.href}
@@ -91,28 +79,30 @@ export function PillNavbar() {
                   : "text-slate-700 hover:text-brand-terracotta",
               )}
             >
-              {link[lang]}
+              {link.label[lang]}
             </a>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <label className="sr-only" htmlFor="lang-select">{copy.lang}</label>
-          <select
-            id="lang-select"
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            className="h-11 rounded-full border border-transparent bg-brand-terracotta px-2 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-terracotta-dark focus-visible:bg-brand-terracotta-dark sm:px-3"
+          <LanguageMenu />
+          <a
+            href={waCta}
+            target="_blank"
+            rel="noopener"
+            className={buttonVariants({
+              className:
+                "h-11 !rounded-full bg-brand-terracotta px-5 font-semibold text-white shadow-md hover:bg-brand-terracotta-dark max-sm:!hidden",
+            })}
           >
-            <option value="es">ES</option>
-            <option value="en">EN</option>
-            <option value="pt">PT</option>
-          </select>
+            <MessageCircle className="size-[18px]" aria-hidden="true" />
+            {copy.navCta}
+          </a>
 
           <Sheet>
             <SheetTrigger
               render={
-                <Button variant="ghost" size="icon" className="size-11 rounded-full lg:hidden" aria-label="Abrir menú" />
+                <Button variant="ghost" size="icon" className="size-11 rounded-full lg:hidden" aria-label={copy.openMenu} />
               }
             >
               <Menu className="size-5" aria-hidden="true" />
@@ -123,7 +113,7 @@ export function PillNavbar() {
                   Latitud Mendoza
                 </SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]" aria-label="Menú móvil">
+              <nav className="flex flex-col px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]" aria-label={copy.mobileNav}>
                 {LINKS.map((link) => (
                   <SheetClose
                     key={link.href}
@@ -138,7 +128,7 @@ export function PillNavbar() {
                       />
                     }
                   >
-                    {link[lang]}
+                    {link.label[lang]}
                   </SheetClose>
                 ))}
                 <SheetClose
@@ -159,6 +149,8 @@ export function PillNavbar() {
                   <MessageCircle className="size-[18px]" aria-hidden="true" />
                   {copy.sheetCta}
                 </SheetClose>
+                <p className="mt-6 px-3 pb-2 text-[11px] font-semibold tracking-[0.12em] text-stone-500 uppercase">{copy.language}</p>
+                <LanguageSegmented />
               </nav>
             </SheetContent>
           </Sheet>
