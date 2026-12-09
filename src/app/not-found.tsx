@@ -54,7 +54,7 @@ export default function NotFound() {
               href={localePath(lang, "/")}
               className={buttonVariants({
                 className:
-                  "h-13 rounded-full bg-brand-terracotta px-8 text-sm font-semibold text-white shadow-lg hover:bg-brand-terracotta-dark max-sm:w-full",
+                  "h-13 rounded-full bg-brand-terracotta px-8 text-sm font-semibold text-white hover:bg-brand-terracotta-dark max-sm:w-full",
               })}
             >
               {t.home}

@@ -229,7 +229,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   href="#vinos"
                   className={buttonVariants({
                     variant: "sand",
-                    className: "h-13 rounded-full px-8 text-sm font-semibold shadow-lg max-sm:w-full",
+                    className: "h-13 rounded-full px-8 text-sm font-semibold max-sm:w-full",
                   })}
                 >
                   <Wine className="size-[18px]" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 const title = w.key === "uco" ? UCO_TITLE[lang] : w.title;
                 return (
                 <Reveal key={w.key} delay={i * 120}>
-                  <Card className="group relative h-full gap-0 overflow-clip rounded-2xl border-stone-200/80 bg-white py-0 shadow-sm transition-shadow duration-300 hover:shadow-xl">
+                  <Card className="group relative h-full gap-0 overflow-clip rounded-2xl border-stone-200/80 bg-white py-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
                     <div className="relative h-56 overflow-clip">
                       <Image
                         src={w.img}
@@ -305,7 +305,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                         suppressHydrationWarning
                         className="object-cover"
                       />
-                      <Badge className="absolute bottom-3 left-4 h-auto rounded-md bg-brand-terracotta px-3 py-1 text-[11px] font-semibold text-white shadow-md hover:bg-brand-terracotta">
+                      <Badge className="absolute bottom-3 left-4 h-auto rounded-md bg-brand-terracotta px-3 py-1 text-xs font-semibold text-white hover:bg-brand-terracotta">
                         {c.tag}
                       </Badge>
                     </div>
@@ -406,7 +406,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     topic="Camboriú 2027"
                     className={buttonVariants({
                       variant: "sand",
-                      className: "relative z-10 mt-auto h-12 rounded-full px-6 shadow-lg",
+                      className: "relative z-10 mt-auto h-12 rounded-full px-6",
                     })}
                   >
                     <MessageCircle className="size-[18px]" aria-hidden="true" />
@@ -428,7 +428,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <p className="mt-1.5 text-sm font-semibold text-teal-100/90">
                     {t.season2027.brasil.meta}
                   </p>
-                  <p className="mt-6 text-[1.35rem] leading-snug font-semibold">
+                  <p className="mt-6 text-xl leading-snug font-semibold">
                     Río de Janeiro
                     <br />
                     {lang === "en" ? "Salvador da Bahia · Recife" : lang === "pt" ? "Salvador · Recife" : "Salvador de Bahía · Recife"}
@@ -453,7 +453,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     topic={`${t.season2027.brasil.title} 2027`}
                     className={buttonVariants({
                       variant: "sand",
-                      className: "relative z-10 mt-auto h-12 rounded-full px-6 shadow-lg",
+                      className: "relative z-10 mt-auto h-12 rounded-full px-6",
                     })}
                   >
                     <MessageCircle className="size-[18px]" aria-hidden="true" />
@@ -500,7 +500,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     topic={t.season2027.norte.topic}
                     className={buttonVariants({
                       variant: "sand",
-                      className: "relative z-10 mt-auto h-12 rounded-full px-6 shadow-lg",
+                      className: "relative z-10 mt-auto h-12 rounded-full px-6",
                     })}
                   >
                     <MessageCircle className="size-[18px]" aria-hidden="true" />
@@ -532,7 +532,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 const Icon = SEASON_ICONS[i];
                 return (
                   <Reveal key={season.title} delay={i * 120}>
-                    <article className="group flex h-full flex-col rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-7">
+                    <article className="group flex h-full flex-col rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-7">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-sand-muted text-brand-terracotta">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
@@ -562,7 +562,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
             <div className="od-stagger mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
               <Reveal>
-                <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-md transition-shadow duration-300 hover:shadow-xl">
+                <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
                   <div className="group/img relative aspect-[16/9] overflow-hidden rounded-t-2xl">
                       <Image src="/img/estadio.webp" alt={t.events.river.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" loading="lazy" className="object-cover transition-transform duration-700 group-hover/img:scale-105" />
                     <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-900 shadow tabular-nums">
@@ -596,7 +596,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </Reveal>
 
               <Reveal delay={120}>
-                <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-md transition-shadow duration-300 hover:shadow-xl">
+                <Card className="h-full gap-0 overflow-hidden rounded-2xl border-stone-200/80 py-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
                   <div className="group/img relative aspect-[16/9] overflow-hidden rounded-t-2xl">
                       <Image src="/img/sunset.png" alt={t.events.sunset.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" loading="lazy" className="object-cover transition-transform duration-700 group-hover/img:scale-105" />
                     <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-900 shadow">
@@ -762,7 +762,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section id="contacto" className="scroll-mt-24 border-t border-stone-200/80 bg-white py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
             <Reveal>
-              <div className="group relative aspect-[4/3] overflow-clip rounded-2xl border border-stone-200/80 shadow-xl">
+              <div className="group relative aspect-[4/3] overflow-clip rounded-2xl border border-stone-200/80 shadow-sm">
                 <Image
                   src="/img/local.jpg"
                   alt={t.contact.alt}
@@ -852,7 +852,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   kind="general"
                   className={buttonVariants({
                     className:
-                      "h-14 rounded-full bg-brand-terracotta px-8 font-semibold text-white shadow-lg hover:bg-brand-terracotta-dark max-sm:w-full",
+                      "h-14 rounded-full bg-brand-terracotta px-8 font-semibold text-white hover:bg-brand-terracotta-dark max-sm:w-full",
                   })}
                 >
                   <MessageCircle className="size-[18px]" aria-hidden="true" />
@@ -899,7 +899,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               kind="general"
               className={buttonVariants({
                 variant: "sand",
-                className: "mt-9 h-14 rounded-full px-9 shadow-xl",
+                className: "mt-9 h-14 rounded-full px-9",
               })}
             >
               <MessageCircle className="size-[18px]" aria-hidden="true" />

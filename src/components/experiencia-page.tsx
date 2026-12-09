@@ -134,7 +134,7 @@ export function ExperienciaPage({ exp, lang }: { exp: Experiencia; lang: Lang })
                 topic={c.title}
                 className={buttonVariants({
                   variant: "sand",
-                  className: "h-13 rounded-full px-8 text-sm font-semibold shadow-lg max-sm:w-full",
+                  className: "h-13 rounded-full px-8 text-sm font-semibold max-sm:w-full",
                 })}
               >
                 <MessageCircle className="size-[18px]" aria-hidden="true" />
@@ -259,7 +259,7 @@ export function ExperienciaPage({ exp, lang }: { exp: Experiencia; lang: Lang })
                 <Reveal key={r.slug} delay={i * 120}>
                   <Link
                     href={localePath(lang, `/experiencias/${r.slug}`)}
-                    className="group flex h-full flex-col overflow-clip rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                    className="group flex h-full flex-col overflow-clip rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
                   >
                     <div className="relative aspect-[4/3] overflow-clip">
                       <Image
