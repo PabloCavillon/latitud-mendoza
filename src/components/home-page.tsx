@@ -253,7 +253,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               >
                 <Stars />
                 <span className="tabular-nums">{t.hero.proofRating}</span>
-                <span aria-hidden="true" className="text-white/50">·</span>
+                <span aria-hidden="true" className="text-white/50 max-sm:hidden">·</span>
                 <span>{t.hero.proofFrom.replace("{price}", price(100000))}</span>
               </a>
             </div>
