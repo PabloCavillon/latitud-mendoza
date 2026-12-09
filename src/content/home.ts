@@ -177,13 +177,13 @@ export const HOME: Record<Lang, HomeCopy> = {
           tag: "Bodega boutique",
           alt: "Mesa de degustación con copas de vino en una bodega boutique",
           text: "Bodegas boutique y artesanales, visita a una olivícola y almuerzo en bodega boutique. La experiencia completa, sin apuro y con todo resuelto.",
-          includes: ["Visitas y degustaciones en bodegas", "Almuerzo en bodega boutique", "Traslado con conductor"],
+          includes: ["Visitas y degustaciones en bodegas", "Almuerzo en bodega boutique", "Traslado con conductor, ida y vuelta"],
         },
         artesanal: {
           tag: "Bodega artesanal",
           alt: "Copa de vino tinto en una cava artesanal",
           text: "Lo esencial del vino mendocino: bodegas boutique y artesanales, con almuerzo en una bodega artesanal.",
-          includes: ["Visitas, degustaciones y almuerzo", "Traslado con conductor"],
+          includes: ["Visitas, degustaciones y almuerzo", "Traslado con conductor, ida y vuelta"],
         },
         uco: {
           tag: "Alta montaña",
