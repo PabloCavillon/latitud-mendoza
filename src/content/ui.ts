@@ -21,8 +21,8 @@ export const UI = {
     language: "Idioma",
     changeLanguage: "Cambiar idioma",
     footer: {
-      tagline: "Tu mejor viaje es el próximo.",
-      license: "Legajo Nº 19716.",
+      tagline: "Tu mejor viaje es el próximo",
+      license: "Legajo Nº 19716",
       weekdays: "Lunes a viernes, 8:30 a 18 hs",
       saturday: "Sábados, 9 a 14 hs",
       rights: "© 2026 Latitud Mendoza, Viajes y Turismo. Todos los derechos reservados.",
@@ -68,8 +68,8 @@ export const UI = {
     language: "Language",
     changeLanguage: "Change language",
     footer: {
-      tagline: "Your best trip is the next one.",
-      license: "Travel agency license No. 19716.",
+      tagline: "Your best trip is the next one",
+      license: "Travel agency license No. 19716",
       weekdays: "Monday to Friday, 8:30 am–6 pm",
       saturday: "Saturday, 9 am–2 pm",
       rights: "© 2026 Latitud Mendoza, Viajes y Turismo. All rights reserved.",
@@ -115,8 +115,8 @@ export const UI = {
     language: "Idioma",
     changeLanguage: "Mudar idioma",
     footer: {
-      tagline: "Sua melhor viagem é a próxima.",
-      license: "Registro de agência nº 19716.",
+      tagline: "Sua melhor viagem é a próxima",
+      license: "Registro de agência nº 19716",
       weekdays: "Segunda a sexta, das 8h30 às 18h",
       saturday: "Sábado, das 9h às 14h",
       rights: "© 2026 Latitud Mendoza, Viajes y Turismo. Todos os direitos reservados.",
